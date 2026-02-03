@@ -1,0 +1,28 @@
+<div class="container">
+  <h1>🏠 HOME</h1>
+
+  <div class="welcome-box">
+    <h2>Welcome!</h2>
+    <p>This portal guides recruits and marines from the project.</p>
+  </div>
+
+  <div class="section">
+    <h3>Latest Updates</h3>
+
+    <div *ngIf="loading$ | async" class="loading">
+      <p>Loading latest updates...</p>
+    </div>
+
+    <div *ngIf="error$ | async as error" class="error">
+      <p>{{ error }}</p>
+    </div>
+
+    <ul *ngIf="latestPosts$ | async as posts">
+      <li *ngFor="let post of posts">
+        <strong>{{ post.title | uppercase }}</strong>
+        <p>{{ post.body | truncate:100 }}</p>
+        <small>Post ID: {{ post.id }}</small>
+      </li>
+    </ul>
+  </div>
+</div>

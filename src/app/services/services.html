@@ -1,0 +1,32 @@
+<div class="container">
+  <h1>🔧 SERVICES</h1>
+  <p class="subtitle">Search by title or body</p>
+
+  <div class="search-box">
+    <input
+      type="text"
+      placeholder="Search services..."
+      [(ngModel)]="searchTerm"
+      (input)="onSearch()">
+  </div>
+
+  <div *ngIf="loading$ | async" class="loading">
+    <p>Loading services...</p>
+  </div>
+
+  <div *ngIf="error$ | async as error" class="error">
+    <p>{{ error }}</p>
+  </div>
+
+  <div class="services-grid" *ngIf="filteredPosts$ | async as posts">
+    <div class="service-card" *ngFor="let post of posts">
+      <h3>{{ post.title | uppercase }}</h3>
+      <p>{{ post.body | truncate:150 }}</p>
+      <small>Service ID: {{ post.id }} | User: {{ post.userId }}</small>
+    </div>
+
+    <div *ngIf="posts.length === 0" class="no-results">
+      <p>No services found matching "{{ searchTerm }}"</p>
+    </div>
+  </div>
+</div>

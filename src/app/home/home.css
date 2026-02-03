@@ -1,0 +1,330 @@
+.container {
+  padding: 50px 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: calc(100vh - 60px);
+  animation: fadeInUp 0.8s ease-out;
+  width: 100%;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h1 {
+  color: #8B0000;
+  font-size: 3.5em;
+  font-weight: 800;
+  margin-bottom: 40px;
+  position: relative;
+  display: inline-block;
+  animation: slideInLeft 0.8s ease-out;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+h1::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(90deg, #8B0000, #FFD700, #8B0000);
+  background-size: 200% 100%;
+  animation: gradientMove 3s ease infinite;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(139, 0, 0, 0.5);
+}
+
+@keyframes gradientMove {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.welcome-box {
+  background: linear-gradient(135deg, #ffffff 0%, #f8f8f8 100%);
+  border-left: 8px solid #8B0000;
+  padding: 40px;
+  margin: 40px 0;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  position: relative;
+  overflow: hidden;
+  animation: scaleIn 0.6s ease-out 0.3s both;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.welcome-box::before {
+  content: '🏠';
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 4em;
+  opacity: 0.1;
+  transition: all 0.5s ease;
+}
+
+.welcome-box:hover::before {
+  transform: rotate(360deg) scale(1.2);
+  opacity: 0.2;
+}
+
+.welcome-box:hover {
+  transform: translateY(-15px) scale(1.02);
+  box-shadow: 0 20px 60px rgba(139, 0, 0, 0.25);
+  border-left-width: 12px;
+}
+
+.welcome-box h2 {
+  margin-top: 0;
+  color: #8B0000;
+  font-size: 2.2em;
+  margin-bottom: 20px;
+  position: relative;
+  display: inline-block;
+}
+
+.welcome-box h2::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #8B0000, #FFD700);
+  transition: width 0.5s ease;
+}
+
+.welcome-box:hover h2::after {
+  width: 100%;
+}
+
+.welcome-box p {
+  font-size: 1.2em;
+  color: #555;
+  line-height: 2;
+}
+
+.section {
+  margin-top: 60px;
+  animation: fadeInUp 0.8s ease-out 0.5s both;
+}
+
+.section h3 {
+  color: #8B0000;
+  margin-bottom: 35px;
+  font-size: 2.2em;
+  position: relative;
+  padding-left: 30px;
+  font-weight: 700;
+}
+
+.section h3::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 50px;
+  background: linear-gradient(180deg, #8B0000 0%, #FFD700 100%);
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(139, 0, 0, 0.5);
+  animation: pulse 2s ease infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: translateY(-50%) scale(1.1);
+  }
+}
+
+.section ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 25px;
+}
+
+.section li {
+  background: white;
+  border: 2px solid #e0e0e0;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.section li::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(139, 0, 0, 0.05) 50%,
+    transparent 100%);
+  transition: left 0.6s ease;
+}
+
+.section li:hover::before {
+  left: 100%;
+}
+
+.section li::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 0;
+  background: linear-gradient(180deg, #8B0000, #FFD700);
+  transition: height 0.4s ease;
+  border-radius: 0 10px 10px 0;
+}
+
+.section li:hover::after {
+  height: 100%;
+}
+
+.section li:hover {
+  transform: translateX(15px) translateY(-5px);
+  box-shadow: 0 15px 50px rgba(139, 0, 0, 0.2);
+  border-color: #8B0000;
+}
+
+.section li strong {
+  display: block;
+  margin-bottom: 15px;
+  color: #8B0000;
+  font-size: 1.4em;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+
+.section li:hover strong {
+  color: #660000;
+  transform: translateX(10px);
+}
+
+.section li p {
+  margin: 12px 0;
+  color: #555;
+  line-height: 1.8;
+  font-size: 1.1em;
+}
+
+.section li small {
+  color: #888;
+  font-size: 0.95em;
+  display: inline-block;
+  margin-top: 12px;
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+  border-radius: 25px;
+  transition: all 0.3s ease;
+}
+
+.section li:hover small {
+  background: linear-gradient(135deg, #8B0000 0%, #660000 100%);
+  color: white;
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(139, 0, 0, 0.3);
+}
+
+.loading {
+  text-align: center;
+  padding: 100px 20px;
+  color: #666;
+  font-size: 1.4em;
+  position: relative;
+}
+
+.loading::before {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 30px;
+  border: 5px solid #f3f3f3;
+  border-top: 5px solid #8B0000;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.error {
+  background: linear-gradient(135deg, #ffe6e6 0%, #ffcccc 100%);
+  border-left: 8px solid #cc0000;
+  padding: 30px;
+  margin: 40px 0;
+  color: #cc0000;
+  border-radius: 15px;
+  box-shadow: 0 8px 30px rgba(204, 0, 0, 0.2);
+  font-weight: 600;
+  font-size: 1.2em;
+  animation: shake 0.5s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  75% { transform: translateX(10px); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    padding: 30px 20px;
+  }
+
+  h1 {
+    font-size: 2.5em;
+  }
+
+  .welcome-box {
+    padding: 25px;
+  }
+}
